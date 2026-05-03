@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistik Desa - Desa Sangget</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            content: ["*"],
+            theme: { 
+                extend: { 
+                    colors: { 
+                        aceh: { 600: '#006400', 700: '#004d00' } 
+                    } 
+                } 
+            }
+        }
+    </script>
+    <style>
+        .stat-card:hover { 
+            transform: translateY(-8px); 
+        }
+        .counter { 
+            font-variant-numeric: tabular-nums; 
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Navbar -->
+    <nav class="bg-aceh-600 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 py-4 md:py-5 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-mosque text-2xl md:text-3xl"></i>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold">Desa Sangget</h1>
+                    <p class="text-[10px] md:text-xs text-emerald-200 -mt-1">Kec. Glumpang Baro • Pidie</p>
+                </div>
+            </div>
+
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex items-center gap-6 lg:gap-8 text-lg font-medium">
+                <a href="index.html">Beranda</a>
+                <a href="profil.html">Profil</a>
+                <a href="potensi.html">Potensi</a>
+                <a href="statistik.html">Statistik</a>
+                <a href="galeri.html">Galeri</a>
+                <a href="pemerintahan.html">Pemerintahan</a>
+                <a href="berita.html">Berita</a>
+                <a href="kontak.html">Kontak</a>
+            </div>
+
+            <!-- Tombol Mobile -->
+            <button id="mobile-menu-btn" class="md:hidden text-2xl p-2">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-aceh-700 border-t border-aceh-600 px-6 py-6 transition-all">
+            <div class="flex flex-col gap-4 text-lg">
+                <a href="index.html" class="hover:text-emerald-200">Beranda</a>
+                <a href="profil.html" class="hover:text-emerald-200">Profil Desa</a>
+                <a href="potensi.html" class="hover:text-emerald-200">Potensi Desa</a>
+                <a href="statistik.html" class="hover:text-emerald-200">Statistik</a>
+                <a href="galeri.html" class="hover:text-emerald-200">Galeri</a>
+                <a href="pemerintahan.html" class="hover:text-emerald-200">Pemerintahan</a>
+                <a href="berita.html" class="hover:text-emerald-200">Berita</a>
+                <a href="kontak.html" class="hover:text-emerald-200">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="bg-aceh-700 text-white py-16">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h1 class="text-5xl font-bold mb-3">Statistik Desa Sangget</h1>
+            <p class="text-xl text-emerald-200">Data Ringkasan Tahun 2026</p>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 py-16 space-y-16">
+
+        <!-- 1. Ringkasan Penduduk -->
+        <section>
+            <h2 class="text-3xl font-bold text-aceh-700 mb-8 flex items-center gap-3">
+                <i class="fas fa-users"></i> Ringkasan Penduduk
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <div class="stat-card bg-white p-8 rounded-3xl shadow-xl text-center">
+                    <i class="fas fa-users text-5xl text-emerald-600 mb-4"></i>
+                    <h3 id="total-penduduk" class="text-5xl font-bold text-aceh-700 counter">377</h3>
+                    <p class="text-gray-600 mt-2">Total Penduduk</p>
+                </div>
+                <div class="stat-card bg-white p-8 rounded-3xl shadow-xl text-center">
+                    <i class="fas fa-male text-5xl text-blue-600 mb-4"></i>
+                    <h3 id="laki" class="text-5xl font-bold text-blue-600 counter">190</h3>
+                    <p class="text-gray-600 mt-2">Laki-laki (50.3%)</p>
+                </div>
+                <div class="stat-card bg-white p-8 rounded-3xl shadow-xl text-center">
+                    <i class="fas fa-female text-5xl text-pink-600 mb-4"></i>
+                    <h3 id="perempuan" class="text-5xl font-bold text-pink-600 counter">187</h3>
+                    <p class="text-gray-600 mt-2">Perempuan (49.7%)</p>
+                </div>
+                <div class="stat-card bg-white p-8 rounded-3xl shadow-xl text-center">
+                    <i class="fas fa-house-user text-5xl text-amber-600 mb-4"></i>
+                    <h3 id="kk" class="text-5xl font-bold text-aceh-700 counter">120</h3>
+                    <p class="text-gray-600 mt-2">Kepala Keluarga</p>
+                </div>
+            </div>
+
+            <!-- Kelompok Usia -->
+            <div class="mt-10 bg-white p-10 rounded-3xl shadow-xl">
+                <h3 class="text-2xl font-semibold mb-6 text-aceh-700">Penduduk Menurut Kelompok Usia</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div>
+                        <div class="flex justify-between mb-2"><span class="text-sm">Anak-anak (0-14 th)</span><span class="font-medium">28%</span></div>
+                        <div class="h-4 bg-emerald-100 rounded-full"><div class="h-full bg-emerald-600 w-[28%] rounded-full"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2"><span class="text-sm">Usia Produktif (15-64 th)</span><span class="font-medium">65%</span></div>
+                        <div class="h-4 bg-emerald-100 rounded-full"><div class="h-full bg-emerald-600 w-[65%] rounded-full"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2"><span class="text-sm">Lansia (65+ th)</span><span class="font-medium">7%</span></div>
+                        <div class="h-4 bg-emerald-100 rounded-full"><div class="h-full bg-emerald-600 w-[7%] rounded-full"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Mata Pencaharian (Sudah diubah) -->
+        <section>
+            <h2 class="text-3xl font-bold text-aceh-700 mb-8 flex items-center gap-3">
+                <i class="fas fa-briefcase"></i> Mata Pencaharian Utama
+            </h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-10 rounded-3xl shadow-xl">
+                    <div class="space-y-7">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium flex items-center gap-2"><span class="text-2xl">🌾</span> Pertanian</span>
+                                <span class="font-semibold">62%</span>
+                            </div>
+                            <div class="h-4 bg-gray-200 rounded-full overflow-hidden"><div class="h-full bg-amber-500 w-[62%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium flex items-center gap-2"><span class="text-2xl">👮‍♂️</span> PNS / Polri / TNI</span>
+                                <span class="font-semibold">18%</span>
+                            </div>
+                            <div class="h-4 bg-gray-200 rounded-full overflow-hidden"><div class="h-full bg-blue-600 w-[18%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium flex items-center gap-2"><span class="text-2xl">🛠️</span> UMKM & Kerajinan</span>
+                                <span class="font-semibold">12%</span>
+                            </div>
+                            <div class="h-4 bg-gray-200 rounded-full overflow-hidden"><div class="h-full bg-purple-500 w-[12%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium flex items-center gap-2"><span class="text-2xl">🏬</span> Dagang & Jasa</span>
+                                <span class="font-semibold">8%</span>
+                            </div>
+                            <div class="h-4 bg-gray-200 rounded-full overflow-hidden"><div class="h-full bg-rose-500 w-[8%]"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-10 rounded-3xl shadow-xl">
+                    <h3 class="text-xl font-semibold mb-6">Jumlah Penduduk Bekerja</h3>
+                    <div class="text-6xl font-bold text-aceh-700 mb-2 counter" id="bekerja">3120</div>
+                    <p class="text-gray-600">Penduduk usia produktif yang bekerja</p>
+                    <p class="text-sm text-gray-500 mt-8">Pertanian masih menjadi mata pencaharian utama, diikuti oleh pegawai negeri, Polri, dan TNI.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Tingkat Pendidikan -->
+        <section>
+            <h2 class="text-3xl font-bold text-aceh-700 mb-8 flex items-center gap-3">
+                <i class="fas fa-graduation-cap"></i> Tingkat Pendidikan (Usia 15+ Tahun)
+            </h2>
+            <div class="bg-white p-10 rounded-3xl shadow-xl">
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div class="space-y-8">
+                        <div class="flex justify-between items-center">
+                            <span>Tidak Sekolah / SD Belum Tamat</span>
+                            <span class="font-semibold text-red-600">12%</span>
+                        </div>
+                        <div class="h-3 bg-gray-200 rounded-full"><div class="h-full bg-red-500 w-[12%]"></div></div>
+
+                        <div class="flex justify-between items-center">
+                            <span>Tamat SD / Sederajat</span>
+                            <span class="font-semibold text-amber-600">28%</span>
+                        </div>
+                        <div class="h-3 bg-gray-200 rounded-full"><div class="h-full bg-amber-500 w-[28%]"></div></div>
+
+                        <div class="flex justify-between items-center">
+                            <span>Tamat SMP / Sederajat</span>
+                            <span class="font-semibold text-yellow-600">25%</span>
+                        </div>
+                        <div class="h-3 bg-gray-200 rounded-full"><div class="h-full bg-yellow-500 w-[25%]"></div></div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <div class="flex justify-between items-center">
+                            <span>Tamat SMA / SMK</span>
+                            <span class="font-semibold text-emerald-600">27%</span>
+                        </div>
+                        <div class="h-3 bg-gray-200 rounded-full"><div class="h-full bg-emerald-600 w-[27%]"></div></div>
+
+                        <div class="flex justify-between items-center">
+                            <span>Diploma / Sarjana</span>
+                            <span class="font-semibold text-blue-600">8%</span>
+                        </div>
+                        <div class="h-3 bg-gray-200 rounded-full"><div class="h-full bg-blue-600 w-[8%]"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="bg-aceh-700 text-white py-12 text-center">
+        <p>&copy; 2026 Desa Sangget - Kabupaten Pidie</p>
+        <p class="text-sm mt-2 text-emerald-200">· Semua Hak Dilindungi</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- Animasi Counter -->
+    <script>
+        function animateCounter(id, target, duration = 1800) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            let start = 0;
+            const step = target / (duration / 16);
+            function update() {
+                start += step;
+                if (start >= target) {
+                    el.textContent = target.toLocaleString('id-ID');
+                } else {
+                    el.textContent = Math.floor(start).toLocaleString('id-ID');
+                    requestAnimationFrame(update);
+                }
+            }
+            update();
+        }
+
+        window.addEventListener('load', () => {
+            animateCounter('total-penduduk', 377);
+            animateCounter('laki', 190);
+            animateCounter('perempuan', 187);
+            animateCounter('kk', 120);
+            animateCounter('bekerja', 187);
+        });
+    </script>
+</body>
+</html>

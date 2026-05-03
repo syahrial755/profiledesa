@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Potensi Desa - Desa Sangget</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            content: ["*"],
+            theme: { 
+                extend: { 
+                    colors: { 
+                        aceh: { 600: '#006400', 700: '#004d00' } 
+                    } 
+                } 
+            }
+        }
+    </script>
+    <style>
+        .potensi-card:hover { 
+            transform: translateY(-12px); 
+            transition: all 0.4s ease;
+        }
+        .potensi-img {
+            transition: all 0.4s ease;
+        }
+        .potensi-card:hover .potensi-img {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Navbar -->
+    <nav class="bg-aceh-600 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 py-4 md:py-5 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-mosque text-2xl md:text-3xl"></i>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold">Desa Sangget</h1>
+                    <p class="text-[10px] md:text-xs text-emerald-200 -mt-1">Kec. Glumpang Baro • Pidie</p>
+                </div>
+            </div>
+
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex items-center gap-6 lg:gap-8 text-lg font-medium">
+                <a href="index.html">Beranda</a>
+                <a href="profil.html">Profil</a>
+                <a href="potensi.html">Potensi</a>
+                <a href="statistik.html">Statistik</a>
+                <a href="galeri.html">Galeri</a>
+                <a href="pemerintahan.html">Pemerintahan</a>
+                <a href="berita.html">Berita</a>
+                <a href="kontak.html">Kontak</a>
+            </div>
+
+            <!-- Tombol Mobile -->
+            <button id="mobile-menu-btn" class="md:hidden text-2xl p-2">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-aceh-700 border-t border-aceh-600 px-6 py-6 transition-all">
+            <div class="flex flex-col gap-4 text-lg">
+                <a href="index.html" class="hover:text-emerald-200">Beranda</a>
+                <a href="profil.html" class="hover:text-emerald-200">Profil Desa</a>
+                <a href="potensi.html" class="hover:text-emerald-200">Potensi Desa</a>
+                <a href="statistik.html" class="hover:text-emerald-200">Statistik</a>
+                <a href="galeri.html" class="hover:text-emerald-200">Galeri</a>
+                <a href="pemerintahan.html" class="hover:text-emerald-200">Pemerintahan</a>
+                <a href="berita.html" class="hover:text-emerald-200">Berita</a>
+                <a href="kontak.html" class="hover:text-emerald-200">Kontak</a>
+            </div>
+        </div>
+    </nav>
+    
+
+    <!-- Hero -->
+    <div class="bg-aceh-700 text-white py-20">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h1 class="text-5xl font-bold mb-4">Potensi Unggulan Desa</h1>
+            <p class="text-xl text-emerald-200">Sumber daya dan kekayaan alam Desa Sangget</p>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 py-16">
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- Potensi 1 -->
+            <div class="potensi-card bg-white rounded-3xl shadow-xl overflow-hidden">
+                <img src="https://images.pexels.com/photos/4211844/pexels-photo-4211844.jpeg" 
+                     class="potensi-img w-full h-64 object-cover" alt="Pertanian Padi">
+                <div class="p-8">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-4xl">🌾</span>
+                        <h3 class="text-2xl font-bold text-aceh-700">Pertanian Padi</h3>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed">
+                        Lahan sawah seluas 85 hektar yang subur menghasilkan padi berkualitas tinggi setiap musim tanam. 
+                        Menjadi mata pencaharian utama 62% penduduk desa.
+                    </p>
+                    <div class="mt-6 inline-block bg-emerald-100 text-emerald-700 text-sm font-semibold px-4 py-2 rounded-full">
+                        Potensi Utama
+                    </div>
+                </div>
+            </div>
+
+            <!-- Potensi 2 -->
+            <div class="potensi-card bg-white rounded-3xl shadow-xl overflow-hidden">
+                <img src="https://images.pexels.com/photos/33754990/pexels-photo-33754990.jpeg" 
+                     class="potensi-img w-full h-64 object-cover" alt="Peternakan Sapi">
+                <div class="p-8">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-4xl">🐄</span>
+                        <h3 class="text-2xl font-bold text-aceh-700">Peternakan Sapi</h3>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed">
+                        Peternakan sapi yang terus berkembang pesat. Memberikan kontribusi signifikan terhadap ekonomi masyarakat desa.
+                    </p>
+                    <div class="mt-6 inline-block bg-amber-100 text-amber-700 text-sm font-semibold px-4 py-2 rounded-full">
+                        Potensi Ekonomi
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Tambahan Info -->
+        <div class="mt-16 bg-white p-10 rounded-3xl shadow-xl">
+            <h2 class="text-3xl font-bold text-aceh-700 mb-6 text-center">Potensi Lainnya</h2>
+            <div class="grid md:grid-cols-2 gap-8 text-center">
+                <div class="flex flex-col items-center">
+                    <span class="text-5xl mb-4">🏬</span>
+                    <h4 class="font-semibold">Dagang & Jasa</h4>
+                    <p class="text-sm text-gray-500 mt-1">8% penduduk</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="text-5xl mb-4">👮‍♂️</span>
+                    <h4 class="font-semibold">PNS / TNI / Polri</h4>
+                    <p class="text-sm text-gray-500 mt-1">18% penduduk</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="bg-aceh-700 text-white py-12 text-center">
+        <p>&copy; 2026 Desa Sangget - Kabupaten Pidie</p>
+         <p class="text-sm mt-2 text-emerald-200">· Semua Hak Dilindungi</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
